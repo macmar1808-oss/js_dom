@@ -41,8 +41,13 @@ const lag = ["Nordlys Gaming", "Team Fløya", "Breivang Bears", "Tromsø Titans"
 //
 // Sjekk: Konsollen viser <p id="info">. Står det null, er id-en skrevet feil.
 
-
-
+// Oppg A: Ja konsollen viser <h1 id="tittel">
+// Oppg B: 
+function info() {
+    const info = document.getElementById("info");
+    console.log(info);
+    System.out.println(info);
+}
 
 
 
@@ -71,6 +76,10 @@ const lag = ["Nordlys Gaming", "Team Fløya", "Breivang Bears", "Tromsø Titans"
 tittel.textContent = navn;
 const  infoElement= document.getElementById("info");
 infoElement.textContent = info;
+// Oppg A:
+function tittel() {
+    tittel.textContent = navn;
+}
 
 
 // ---------- Oppgave 3: Endre utseende ----------
