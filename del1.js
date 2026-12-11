@@ -74,13 +74,18 @@ function info() {
 
 
 tittel.textContent = navn;
-const  infoElement= document.getElementById("info");
-infoElement.textContent = info;
+const infoElement = document.getElementById("info");
+const tittel = document.getElementById("navn")
+infoElement.textContent = info; 
+tittel.textContent = navn;
 // Oppg A:
 function tittel() {
     tittel.textContent = navn;
 }
-
+// Oppg B:
+function infoElement() {
+    tittel.textContent = navn;
+} //Jeg var litt usikker på hvilken vei jeg skulle gjøre det, pluss så virket det som om en del av oppgaven allerede var gjort
 
 // ---------- Oppgave 3: Endre utseende ----------
 // Byggekloss: element.style
@@ -93,22 +98,32 @@ function tittel() {
 // a) Gi tittel en farge.
 // b) Gi infoElement en bakgrunnsfarge.
 
-
+// Oppg A:
+tittel.style.color = "pink";
+// Oppg B: 
+infoElement.style.backgroundColor = "gray"
 
 // ---------- Oppgave 4: Reagere på et klikk ----------
 // Byggekloss: addEventListener("click", function () { ... })
 // Koden inni funksjonen kjøres hver gang knappen blir klikket.
 //
 // Eksempel:
-// const fargeKnapp = document.getElementById("fargeKnapp");
-// fargeKnapp.addEventListener("click", function () {
-//   console.log("Du klikket på knappen!");
-// });
+ const fargeKnapp = document.getElementById("fargeKnapp");
+ fargeKnapp.addEventListener("click", function () {
+    const colortittel = ["#ac6699", "#ae29bc"];
+    tittel[Math.floor(Math.random() * colortittel.length)];
+    
+    console.log("Du klikket på knappen!");    
+    console.log(tittel);
+
+    
+ }); //Jeg prøvde virkelig å få det til, men dette er det beste jeg fikk til
 //
 // Oppgave:
 // Fjern // foran eksempelet og klikk på «Bytt farge».
 //
 // Sjekk: Konsollen viser «Du klikket på knappen!» ved hvert klikk.
+
 
 
 // ---------- Oppgave 5: Klikk som endrer siden ----------
@@ -120,6 +135,8 @@ function tittel() {
 // Ekstra) Klarer du å lage en løsning som bytter farger hver gang du trykker på knappen? 
 // Tips: Lag en liste med farger og en som teller når du går til neste farge. 
 // Sjekk: Tittelen bytter farge når du klikker.
+
+// Oppg A: Jeg prøvde på det
 
 
 
@@ -140,7 +157,16 @@ function tittel() {
 //
 // Sjekk: Tre klikk gir «3 har sagt at de kommer.»
 
+// Oppg A: 
+const kommerKnapp = document.getElementById("kommerKnapp")
+const antallDeltakere = document.getElementById("antallDeltakere")
 
+// Oppg B: 
+let antall = 0;
+kommerKnapp.addEventListener("click", function() {
+antall = antall + 1;
+});
+System.out.println(antall + " har sagt at de kommer.")
 
 // ---------- Oppgave 7: Lese det brukeren skriver ----------
 // Byggekloss: felt.value
@@ -154,6 +180,22 @@ function tittel() {
 // b) Når hilsKnapp klikkes, skriv navnFelt.value ut med console.log.
 // c) Vis «Velkommen til BreiLAN, Sara!» i hilsen, med navnet brukeren skrev.
 //    Hint: "Velkommen til BreiLAN, " + navnFelt.value + "!"
+
+// Oppg A:
+const navnFelt = document.getElementById("navnFelt")
+const hilsKnapp = document.getElementById("hilsKnapp")
+const hilsen = document.getElementById("hilsen")
+
+// Oppg B og C + Oppg 8: 
+ hilsKnapp.addEventListener("click", function () {
+ console.log(navnFelt.value)
+ System.out.println("Velkommen til BreiLAN, " + navnFelt.value + "!")
+}); if (navnFelt.value === 0) {
+   
+ } else  {
+    System.out.println("Skriv navnet ditt først.")
+ }
+
 
 
 
@@ -173,6 +215,7 @@ function tittel() {
 
 
 
+
 // ---------- Oppgave 9: Lage et nytt element ----------
 // Vi skal bruke:  document.createElement og appendChild
 // Elementet vises ikke på siden før du har brukt appendChild.
@@ -189,8 +232,16 @@ function tittel() {
 // b) Legg til «Minecraft» i lista, som i eksempelet.
 // c) Legg til «Rocket League» på samme måte.
 
-
-
+// Oppg A + B + C + Oppg 10: 
+const boks = document.getElementById("spillseksjon")
+let spillSeksjon = "spill";
+//spillSeksjon.push("Minecraft");
+//spillSeksjon.push("Rocket League");
+for (let i = 0; i < spillSeksjon.length; i++) {
+   const li = document.createElement("li");
+   li.textContent = spill[i];
+   spillSeksjon.appendChild(li);
+}
 
 // ---------- Oppgave 10: Lister med en løkke ----------
 // Her setter du sammen oppgave 9 og for-løkken. Løkka lager ett <li> per spill.
@@ -208,3 +259,7 @@ function tittel() {
 // c) Vis «4 lag er påmeldt» i id="antallLag". Bruk lag.length.
 //
 // Sjekk: Siden viser fem spill, fire lag og «4 lag er påmeldt».
+
+// Oppg A:
+
+// Unnskyld at jeg ikke ble ferdig med oppgaven, jeg skal prøve bedre neste gang
